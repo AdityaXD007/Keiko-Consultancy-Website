@@ -93,7 +93,7 @@ async function apiFetch<T>(
  * Fetch a paginated list of published posts.
  *
  * Caching strategy:
- * - `revalidate: 60` — ISR-cached for 60 seconds. Balances freshness
+ * - `revalidate: 300` — ISR-cached for five minutes. Balances freshness
  *   (admin publishes new content) with performance (avoids hitting the
  *   Django backend on every page view).
  * - `tags: ['posts']` — allows bulk cache invalidation of all post list
@@ -118,7 +118,7 @@ export async function fetchPosts(
   const path = `/api/posts/${query ? `?${query}` : ''}`;
 
   return apiFetch<PaginatedResponse<Post>>(path, {
-    revalidate: 60,
+    revalidate: 300,
     tags: ['posts'],
   });
 }

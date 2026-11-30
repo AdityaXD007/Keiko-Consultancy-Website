@@ -12,20 +12,23 @@ import { fetchPosts } from '@/lib/api/posts';
 import { fetchPopupAnnouncement } from '@/lib/api/popup';
 import { HeroSlider } from '@/components/Pages-Components/Home/HeroSlider';
 import { PopupModal } from '@/components/Pages-Components/Home/PopopModal';
-import { StatsSection } from '@/components/Pages-Components/Home/StatsSection';
-import { AboutSection } from '@/components/Pages-Components/Home/AboutSection';
-import { ObjectivesSection } from '@/components/Pages-Components/Home/ObjectiveSection';
-import { CoursesSection } from '@/components/Pages-Components/Home/CourseSection';
-import { ServicesSection } from '@/components/Pages-Components/Home/ServiceSection';
-import { WhyChooseUsSection } from '@/components/Pages-Components/Home/WhyChooseUsSection';
-import { ExamPrepSection } from '@/components/Pages-Components/Home/ExamPrepSection';
-import { IntakesSection } from '@/components/Pages-Components/Home/IntakeSection';
 import dynamic from 'next/dynamic';
-const GallerySection = dynamic(() => import('@/components/GallerySection').then(mod => mod.GallerySection), { ssr: true });
-import { NewsNoticesSection } from '@/components/Pages-Components/Home/NewsNoticeSection';
-import { TestimonialList } from '@/components/Pages-Components/Home/TestimonialList';
-import { FaqSection } from '@/components/Pages-Components/Home/FAQSection';
-import { FinalCtaSection } from '@/components/Pages-Components/Home/FinalCtaSection';
+const StatsSection = dynamic(() => import('@/components/Pages-Components/Home/StatsSection').then((mod) => mod.StatsSection));
+const AboutSection = dynamic(() => import('@/components/Pages-Components/Home/AboutSection').then((mod) => mod.AboutSection));
+const ObjectivesSection = dynamic(() => import('@/components/Pages-Components/Home/ObjectiveSection').then((mod) => mod.ObjectivesSection));
+const CoursesSection = dynamic(() => import('@/components/Pages-Components/Home/CourseSection').then((mod) => mod.CoursesSection));
+const ServicesSection = dynamic(() => import('@/components/Pages-Components/Home/ServiceSection').then((mod) => mod.ServicesSection));
+const WhyChooseUsSection = dynamic(() => import('@/components/Pages-Components/Home/WhyChooseUsSection').then((mod) => mod.WhyChooseUsSection));
+const ExamPrepSection = dynamic(() => import('@/components/Pages-Components/Home/ExamPrepSection').then((mod) => mod.ExamPrepSection));
+const IntakesSection = dynamic(() => import('@/components/Pages-Components/Home/IntakeSection').then((mod) => mod.IntakesSection));
+const GallerySection = dynamic(() => import('@/components/GallerySection').then((mod) => mod.GallerySection));
+const NewsNoticesSection = dynamic(() => import('@/components/Pages-Components/Home/NewsNoticeSection').then((mod) => mod.NewsNoticesSection));
+const TestimonialList = dynamic(
+  () => import('@/components/Pages-Components/Home/TestimonialList').then((mod) => mod.TestimonialList),
+  { ssr: true },
+);
+const FaqSection = dynamic(() => import('@/components/Pages-Components/Home/FAQSection').then((mod) => mod.FaqSection));
+const FinalCtaSection = dynamic(() => import('@/components/Pages-Components/Home/FinalCtaSection').then((mod) => mod.FinalCtaSection));
 import { TESTIMONIALS } from '@/lib/home/Testimonial';
 
 // … all your Home component imports …

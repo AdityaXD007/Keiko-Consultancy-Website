@@ -6,7 +6,7 @@ import {
 import type { LucideIcon } from 'lucide-react';
 
 export interface Objective   { title: string; description: string; icon: LucideIcon }
-export interface Course      { title: string; description: string; duration: string; level: string; image: string }
+export interface Course      { title: string; linkText: string; description: string; duration: string; level: string; image: string }
 export interface Service     { title: string; description: string; icon: LucideIcon }
 export interface Reason      { title: string; description: string }
 export interface Exam        { name: string; description: string }
@@ -35,10 +35,10 @@ export const OBJECTIVES: readonly Objective[] = [
 ];
 
 export const COURSES: readonly Course[] = [
-  { title: 'Basic Japanese Language Course', description: 'Beginner-level classes focusing on Hiragana, Katakana, vocabulary, grammar, pronunciation and basic communication strategies.', duration: '3 Months', level: 'Beginner', image: '/home/Home1.webp' },
-  { title: 'Advanced Japanese Language Course', description: 'Advanced-level classes targeting fluency and proficiency in Japanese, with an emphasis on specialized vocabulary, Kanji and complex grammar structures.', duration: '6 Months', level: 'Advanced', image: '/home/Home3.webp' },
-  { title: 'Exam Preparation Course', description: 'Intensive courses designed to prepare students for exams like JLPT, NAT-TEST, J-TEST, JLCT, J-Cert, Top-J, Skill Test-JFT Basic.', duration: '2-6 Months', level: 'All Levels', image: '/home/Home4.webp' },
-  { title: 'Interview Skills Workshop', description: 'Practical workshops providing guidance on interview etiquette, communication techniques, and confidence-building strategies.', duration: '1-2 Weeks', level: 'All Levels', image: '/home/Home5.webp' },
+  { title: 'Basic Japanese Language Course', linkText: 'Explore Basic Japanese Course', description: 'Beginner-level classes focusing on Hiragana, Katakana, vocabulary, grammar, pronunciation and basic communication strategies.', duration: '3 Months', level: 'Beginner', image: '/home/Home1.webp' },
+  { title: 'Advanced Japanese Language Course', linkText: 'Explore Advanced Japanese Course', description: 'Advanced-level classes targeting fluency and proficiency in Japanese, with an emphasis on specialized vocabulary, Kanji and complex grammar structures.', duration: '6 Months', level: 'Advanced', image: '/home/Home3.webp' },
+  { title: 'Exam Preparation Course', linkText: 'View JLPT & NAT Exam Prep', description: 'Intensive courses designed to prepare students for exams like JLPT, NAT-TEST, J-TEST, JLCT, J-Cert, Top-J, Skill Test-JFT Basic.', duration: '2-6 Months', level: 'All Levels', image: '/home/Home4.webp' },
+  { title: 'Interview Skills Workshop', linkText: 'Explore Interview Skills Workshop', description: 'Practical workshops providing guidance on interview etiquette, communication techniques, and confidence-building strategies.', duration: '1-2 Weeks', level: 'All Levels', image: '/home/Home5.webp' },
 ];
 
 export const SERVICES: readonly Service[] = [

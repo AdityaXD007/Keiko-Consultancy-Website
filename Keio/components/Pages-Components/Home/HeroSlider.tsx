@@ -1,9 +1,8 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useCallback } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { motion } from 'motion/react';
 import { GraduationCap, BookOpen, Calendar, ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface HeroSliderProps {
@@ -22,11 +21,6 @@ export function HeroSlider({ images }: HeroSliderProps) {
     [images.length],
   );
 
-  useEffect(() => {
-    const t = setInterval(nextSlide, 5000);
-    return () => clearInterval(t);
-  }, [nextSlide]);
-
   return (
     <section className="relative h-[660px] sm:h-[720px] lg:h-[700px] mt-20 flex flex-col lg:block overflow-hidden bg-gray-900 group w-full max-w-full">
       <div className="absolute inset-y-0 right-0 left-0 lg:left-[400px] z-0 bg-gray-900">
@@ -39,16 +33,19 @@ export function HeroSlider({ images }: HeroSliderProps) {
                 isActive ? 'opacity-65 lg:opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
               }`}
             >
-              <Image
-                src={src}
-                alt="Yokohama Language Consultancy campus and students preparing for Japan"
-                fill
-                priority={index === 0}
-                fetchPriority={index === 0 ? 'high' : 'auto'}
-                loading={index === 0 ? undefined : 'lazy'}
-                sizes="(max-width: 1024px) 100vw, calc(100vw - 400px)"
-                className="object-cover lg:object-center"
-              />
+              {isActive && (
+                <Image
+                  src={src}
+                  alt="Yokohama Language Consultancy campus and students preparing for Japan"
+                  fill
+                  priority={index === 0}
+                  fetchPriority={index === 0 ? 'high' : 'auto'}
+                  loading={index === 0 ? undefined : 'eager'}
+                  quality={60}
+                  sizes="(max-width: 1024px) 100vw, calc(100vw - 400px)"
+                  className="object-cover lg:object-center"
+                />
+              )}
             </div>
           );
         })}
@@ -64,7 +61,8 @@ export function HeroSlider({ images }: HeroSliderProps) {
             alt="20+ Years Logo"
             width={220}
             height={220}
-            sizes="(max-width: 768px) 280px, 220px"
+            sizes="(max-width: 640px) 160px, (max-width: 768px) 208px, 220px"
+            quality={60}
             className="w-full h-full object-contain drop-shadow-2xl"
             priority
           />
@@ -78,22 +76,17 @@ export function HeroSlider({ images }: HeroSliderProps) {
             </span>
           </div>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+          <h1
             className="text-3xl sm:text-4xl lg:text-4xl xl:text-5xl font-bold mb-4 leading-tight text-white drop-shadow-md text-center lg:text-left"
           >
-            Your Journey to<br />Japan Starts Here
-          </motion.h1>
+            Japanese Language Courses &amp; Study in Japan Consultancy in Pokhara
+          </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
+          <p
             className="text-sm sm:text-base lg:text-xl mb-5 sm:mb-6 lg:mb-8 text-white/95 drop-shadow text-center lg:text-left leading-snug"
           >
             Learn Japanese, receive expert guidance, and secure admission to top institutions in Japan.
-          </motion.p>
+          </p>
 
           <div className="flex flex-row flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-3.5 lg:gap-4">
             <Link

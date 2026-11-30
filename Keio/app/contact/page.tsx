@@ -255,7 +255,14 @@ export default function Contact() {
             className="bg-white rounded-2xl overflow-hidden shadow-lg"
           >
             <div className="h-[400px] bg-gray-200 relative">
-              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d251.41692494306318!2d83.98904848955186!3d28.22403114923647!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39959584e644c301%3A0x4e1e7be2858d2583!2zWW9rb2hhbWEgTGFuZ3VhZ2UgYW5kIFRyYWluaW5nIENvbnN1bHRhbmN5IFBva2hhcmEg5qiq5rWc5pel5pys6Kqe5a2m57-S5a2m6Zmi!5e0!3m2!1sen!2snp!4v1781592643759!5m2!1sen!2snp" width="100%" height="100%" style={{ border: '0' }} allowFullScreen={true} loading="lazy" referrerPolicy="no-referrer-when-downgrade"></iframe>
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d251.41692494306318!2d83.98904848955186!3d28.22403114923647!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39959584e644c301%3A0x4e1e7be2858d2583!2zWW9rb2hhbWEgTGFuZ3VhZ2UgYW5kIFRyYWluaW5nIENvbnN1bHRhbmN5IFBva2hhcmEg5qiq5rWc5pel5pys6Kqe5a2m57-S5a2m6Zmi!5e0!3m2!1sen!2snp!4v1781592643759!5m2!1sen!2snp"
+                title="Yokohama Language and Training Consultancy location"
+                className="h-full w-full border-0"
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
             </div>
             <div className="p-8">
               <div className="grid md:grid-cols-3 gap-8">

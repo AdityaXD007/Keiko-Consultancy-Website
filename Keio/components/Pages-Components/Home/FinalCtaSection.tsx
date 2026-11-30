@@ -17,13 +17,13 @@ export function FinalCtaSection() {
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
             <Link
               href="/contact"
-              className="bg-white text-yokohama-red px-6 py-3 sm:px-8 sm:py-4 rounded-lg hover:bg-gray-100 transition-all shadow-xl hover:shadow-2xl font-semibold text-sm sm:text-base"
+              className="inline-flex min-h-12 items-center justify-center bg-white text-yokohama-red px-6 py-3 sm:px-8 sm:py-4 rounded-lg hover:bg-gray-100 transition-all shadow-xl hover:shadow-2xl font-semibold text-sm sm:text-base"
             >
               Contact Us
             </Link>
             <Link
               href="/contact"
-              className="bg-yokohama-blue text-white px-6 py-3 sm:px-8 sm:py-4 rounded-lg hover:bg-yokohama-blue-dark transition-all shadow-xl hover:shadow-2xl font-semibold text-sm sm:text-base"
+              className="inline-flex min-h-12 items-center justify-center bg-yokohama-blue text-white px-6 py-3 sm:px-8 sm:py-4 rounded-lg hover:bg-yokohama-blue-dark transition-all shadow-xl hover:shadow-2xl font-semibold text-sm sm:text-base"
             >
               Book Consultation
             </Link>

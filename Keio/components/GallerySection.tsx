@@ -3,7 +3,6 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { motion } from 'motion/react';
 import { Camera, ArrowRight } from 'lucide-react';
 import { galleryCategories, GalleryCategory } from '@/lib/galleryData';
 
@@ -68,13 +67,9 @@ export function GallerySection() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-          {featured.map((category, index) => (
-            <motion.div
+          {featured.map((category) => (
+            <div
               key={category.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.1 }}
-              viewport={{ once: true }}
             >
               <Link
                 href={`/gallery/${category.slug}`}
@@ -102,7 +97,7 @@ export function GallerySection() {
                   </h3>
                 </div>
               </Link>
-            </motion.div>
+            </div>
           ))}
         </div>
 

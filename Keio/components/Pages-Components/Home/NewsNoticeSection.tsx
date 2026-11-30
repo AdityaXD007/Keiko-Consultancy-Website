@@ -38,8 +38,8 @@ export function NewsNoticesSection({ initialPosts }: { initialPosts: Post[] }) {
           </div>
         ) : (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {posts.map((post, i) => (
-              <NewsCard key={post.id} post={post} index={i} />
+            {posts.map((post) => (
+              <NewsCard key={post.id} post={post} />
             ))}
           </div>
         )}

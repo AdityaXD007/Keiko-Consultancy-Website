@@ -3,12 +3,10 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { Calendar, ChevronRight, Bell, Newspaper } from 'lucide-react';
-import { motion } from 'motion/react';
 import type { Post } from '@/lib/api/types';
 
 interface NewsCardProps {
   post: Post;
-  index?: number;
 }
 
 /**
@@ -37,17 +35,13 @@ function formatDate(dateString: string): string {
   }
 }
 
-export function NewsCard({ post, index = 0 }: NewsCardProps) {
+export function NewsCard({ post }: NewsCardProps) {
   const isNotice = post.type === 'notice';
   const excerpt = getExcerpt(post.content);
   const formattedDate = formatDate(post.created_at);
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ delay: index * 0.08, duration: 0.4 }}
-      viewport={{ once: true }}
+    <div
       className={`group relative bg-white rounded-2xl border shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden ${
         isNotice
           ? 'border-l-4 border-l-yokohama-blue border-gray-100 hover:border-yokohama-blue/30'
@@ -120,6 +114,6 @@ export function NewsCard({ post, index = 0 }: NewsCardProps) {
           </div>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }

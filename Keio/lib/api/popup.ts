@@ -14,7 +14,8 @@ export async function fetchPopupAnnouncement(): Promise<PopupAnnouncement | null
     const baseUrl = getBaseUrl();
     const response = await fetch(`${baseUrl}/api/popup/`, {
       headers: { Accept: 'application/json' },
-      next: { revalidate: 60, tags: ['popup'] },
+      // Match the homepage's five-minute ISR window to avoid frequent API revalidation.
+      next: { revalidate: 300, tags: ['popup'] },
     });
 
     if (!response.ok) {

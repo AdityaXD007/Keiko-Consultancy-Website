@@ -61,9 +61,15 @@ export function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
             <button
               type="button"
               onClick={() => setIsExpanded((v) => !v)}
-              className="mt-3 text-yokohama-red text-sm font-semibold hover:underline"
+              className="mt-3 inline-flex min-h-12 items-center px-3 text-yokohama-red text-sm font-semibold hover:underline"
             >
-              {isExpanded ? 'Show Less ↑' : 'Read Full Story →'}
+              {isExpanded
+                ? 'Show Less ↑'
+                : testimonial.slug === 'madan-nepali'
+                  ? "Read Madan's Japan Story →"
+                  : testimonial.slug === 'bimal-gurung'
+                    ? "Read Bimal's Japan Story →"
+                    : 'Read Full Story →'}
             </button>
           )}
         </div>

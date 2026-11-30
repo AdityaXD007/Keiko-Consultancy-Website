@@ -8,16 +8,25 @@ import { NewsFilterTabs } from '@/components/NewsFilterTabs';
 import { fetchPosts } from '@/lib/api/posts';
 import type { PostType, Post, PaginatedResponse } from '@/lib/api/types';
 
-export const metadata: Metadata = {
-  title: 'News & Official Notices',
-  description: 'Stay updated with the latest news, admission notices, exam schedules, and announcements from Yokohama Language & Training Consultancy.',
-};
-
 interface NewsPageProps {
   searchParams: Promise<{
     type?: string;
     page?: string;
   }>;
+}
+
+export async function generateMetadata({ searchParams }: NewsPageProps): Promise<Metadata> {
+  const params = await searchParams;
+  const validType = params.type === 'news' || params.type === 'notice';
+  const parsedPage = Number.parseInt(params.page || '1', 10);
+  const page = Number.isFinite(parsedPage) && parsedPage > 1 ? parsedPage : 1;
+
+  return {
+    title: 'News & Official Notices',
+    description: 'Stay updated with the latest news, admission notices, exam schedules, and announcements from Yokohama Language & Training Consultancy.',
+    alternates: { canonical: validType ? '/news' : page > 1 ? `/news?page=${page}` : '/news' },
+    ...(validType ? { robots: { index: false, follow: true } } : {}),
+  };
 }
 
 export default async function NewsPage({ searchParams }: NewsPageProps) {
@@ -91,8 +100,8 @@ export default async function NewsPage({ searchParams }: NewsPageProps) {
             ) : (
               <>
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-                  {posts.map((post, idx) => (
-                    <NewsCard key={post.id} post={post} index={idx} />
+                  {posts.map((post) => (
+                    <NewsCard key={post.id} post={post} />
                   ))}
                 </div>
 

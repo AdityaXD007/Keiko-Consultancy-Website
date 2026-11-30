@@ -17,9 +17,7 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
   const post = await fetchPostBySlug(resolvedParams.slug);
 
   if (!post) {
-    return {
-      title: 'Post Not Found | Yokohama Consultancy',
-    };
+    notFound();
   }
 
   // Generate plain-text excerpt for meta description
@@ -30,12 +28,14 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
     .slice(0, 160);
 
   return {
-    title: `${post.title} | Yokohama Consultancy`,
+    title: post.title,
     description: cleanExcerpt,
+    alternates: { canonical: `/news/${resolvedParams.slug}` },
     openGraph: {
       title: post.title,
       description: cleanExcerpt,
       type: 'article',
+      url: `/news/${resolvedParams.slug}`,
       publishedTime: post.created_at,
       modifiedTime: post.updated_at,
     },

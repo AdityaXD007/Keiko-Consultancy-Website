@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+section:not(:first-of-type) {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 600px;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 :root {

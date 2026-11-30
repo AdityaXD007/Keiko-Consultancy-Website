@@ -50,10 +50,9 @@ export function CoursesSection({ courses }: CoursesSectionProps) {
                   </p>
                   <Link
                     href="/courses"
-                    aria-label={`Learn more about ${course.title}`}
                     className="text-yokohama-blue text-sm hover:text-yokohama-blue-dark font-semibold inline-flex items-center transition-colors self-start"
                   >
-                    Learn More
+                    {course.linkText}
                     <ChevronRight size={16} aria-hidden="true" />
                   </Link>
                 </div>

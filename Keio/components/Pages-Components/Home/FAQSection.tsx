@@ -3,8 +3,25 @@ import { SectionHeader } from './SectionHeader';
 import type { Faq } from '@/lib/home/content';
 
 export function FaqSection({ faqs }: { faqs: readonly Faq[] }) {
+  const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  };
+
   return (
     <section className="py-10 sm:py-16 lg:py-20 bg-yokohama-light-bg">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader title="Frequently Asked Questions" />
         <div className="space-y-3 sm:space-y-4">

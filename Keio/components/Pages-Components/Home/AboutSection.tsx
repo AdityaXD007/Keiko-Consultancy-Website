@@ -46,7 +46,8 @@ export function AboutSection() {
                 alt="YOKOHAMA LANGUAGE & TRAINING CONSULTANCY (P) LTD. Icon"
                 fill
                 className="object-cover"
-                sizes="(max-width: 1024px) 100vw, 584px"
+                sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1024px) calc(100vw - 3rem), 584px"
+                quality={60}
               />
             </div>
           </FadeIn>
